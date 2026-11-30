@@ -83,7 +83,7 @@ class NonlinearRootFinderSuite:
         history = []
         for it in range(1, max_iter + 1):
             if abs(f1 - f0) < 1e-16:
-                raise ZeroDivisionError("Secant denominator approached zero.")
+                return T1, history
             T2 = T1 - f1 * (T1 - T0) / (f1 - f0)
             f2 = self.model.radiative_convective_residual(T2, q_flux)
             step_err = abs(T2 - T1)
